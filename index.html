@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LokaLook - Descubre las mejores cafeterías</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Modal de Login -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Iniciar Sesión</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email:</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Contraseña:</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit">Iniciar Sesión</button>
+            </form>
+            <p>¿No tienes cuenta? <a href="#" id="showRegister">Regístrate aquí</a></p>
+        </div>
+    </div>
+
+    <!-- Modal de Registro -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Crear Cuenta</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Nombre:</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email:</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Contraseña:</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirmar Contraseña:</label>
+                    <input type="password" id="confirmPassword" required>
+                </div>
+                <button type="submit">Crear Cuenta</button>
+            </form>
+            <p>¿Ya tienes cuenta? <a href="#" id="showLogin">Inicia sesión aquí</a></p>
+        </div>
+    </div>
+
+    <!-- Modal de Perfil -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Mi Perfil</h2>
+            <div id="profileInfo">
+                <div class="profile-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="profile-details">
+                    <h3 id="userName">Usuario</h3>
+                    <p id="userEmail">email@ejemplo.com</p>
+                </div>
+            </div>
+            <div class="profile-actions">
+                <button id="logoutBtn">Cerrar Sesión</button>
+            </div>
+            <div class="favorites-section">
+                <h3>Mis Favoritos</h3>
+                <div id="favoritesList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Categorías -->
+    <div id="categoriesModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Categorías de Cafeterías</h2>
+            <div class="categories-grid">
+                <div class="category-item" data-category="todos">
+                    <i class="fas fa-coffee"></i>
+                    <span>Todas</span>
+                </div>
+                <div class="category-item" data-category="mexicana">
+                    <i class="fas fa-pepper-hot"></i>
+                    <span>Comida Mexicana</span>
+                </div>
+                <div class="category-item" data-category="italiana">
+                    <i class="fas fa-pizza-slice"></i>
+                    <span>Italiana</span>
+                </div>
+                <div class="category-item" data-category="americana">
+                    <i class="fas fa-hamburger"></i>
+                    <span>Americana</span>
+                </div>
+                <div class="category-item" data-category="asiatica">
+                    <i class="fas fa-bowl-food"></i>
+                    <span>Asiática</span>
+                </div>
+                <div class="category-item" data-category="postres">
+                    <i class="fas fa-ice-cream"></i>
+                    <span>Postres</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="searchInput" placeholder="Cafeterias, San carlos" class="search-input">
+            <button class="add-filter-btn">
+                <i class="fas fa-plus"></i>
+            </button>
+        </div>
+        <div class="header-actions">
+            <button class="header-btn" id="favoritesBtn">
+                <i class="fas fa-heart"></i>
+            </button>
+            <button class="header-btn" id="profileBtn">
+                <i class="fas fa-user"></i>
+            </button>
+            <button class="header-btn" id="settingsBtn">
+                <i class="fas fa-cog"></i>
+            </button>
+        </div>
+        
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <span>L</span>
+            <span>o</span>
+            <span>k</span>
+            <span>a</span>
+            <span>L</span>
+            <span>o</span>
+            <span>o</span>
+            <span>k</span>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-header">
+            <h1>Descubre las mejores cafeterías</h1>
+            <button class="categories-btn" id="categoriesBtn">
+                <i class="fas fa-filter"></i>
+                Ver Categorías
+            </button>
+        </div>
+        
+        <div class="cafeterias-grid" id="cafeteriasGrid">
+            <!-- Las tarjetas de cafeterías se generarán dinámicamente -->
+        </div>
+    </main>
+    
+           
+</div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
+
